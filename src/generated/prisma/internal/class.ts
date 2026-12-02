@@ -20,7 +20,7 @@ const config: runtime.GetPrismaClientConfig = {
   "clientVersion": "7.10.1",
   "engineVersion": "d1b3f377ca835d73fd50954a5e22128b9ebdd6b8",
   "activeProvider": "postgresql",
-  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Get a free hosted Postgres database in seconds: `npx create-db`\n\ngenerator client {\n  provider = \"prisma-client\"\n  output   = \"../src/generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n",
+  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Get a free hosted Postgres database in seconds: `npx create-db`\n\ngenerator client {\n  provider = \"prisma-client\"\n  output   = \"../src/generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\nmodel Category {\n  id       Int       @id @default(autoincrement())\n  name     String\n  slug     String\n  products Product[]\n}\n\nmodel Product {\n  id         Int      @id @default(autoincrement())\n  name       String\n  price      Float\n  image      String\n  categoryId Int\n  category   Category @relation(fields: [categoryId], references: [id])\n}\n",
   "runtimeDataModel": {
     "models": {},
     "enums": {},
@@ -32,10 +32,10 @@ const config: runtime.GetPrismaClientConfig = {
   }
 }
 
-config.runtimeDataModel = JSON.parse("{\"models\":{},\"enums\":{},\"types\":{}}")
+config.runtimeDataModel = JSON.parse("{\"models\":{\"Category\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"slug\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"products\",\"kind\":\"object\",\"type\":\"Product\",\"relationName\":\"CategoryToProduct\"}],\"dbName\":null,\"schema\":null},\"Product\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"price\",\"kind\":\"scalar\",\"type\":\"Float\"},{\"name\":\"image\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"categoryId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"category\",\"kind\":\"object\",\"type\":\"Category\",\"relationName\":\"CategoryToProduct\"}],\"dbName\":null,\"schema\":null}},\"enums\":{},\"types\":{}}")
 config.parameterizationSchema = {
-  strings: JSON.parse("[]"),
-  graph: "AAAA"
+  strings: JSON.parse("[\"where\",\"orderBy\",\"cursor\",\"category\",\"products\",\"_count\",\"Category.findUnique\",\"Category.findUniqueOrThrow\",\"Category.findFirst\",\"Category.findFirstOrThrow\",\"Category.findMany\",\"data\",\"Category.createOne\",\"Category.createMany\",\"Category.createManyAndReturn\",\"Category.updateOne\",\"Category.updateMany\",\"Category.updateManyAndReturn\",\"create\",\"update\",\"Category.upsertOne\",\"Category.deleteOne\",\"Category.deleteMany\",\"having\",\"_avg\",\"_sum\",\"_min\",\"_max\",\"Category.groupBy\",\"Category.aggregate\",\"Product.findUnique\",\"Product.findUniqueOrThrow\",\"Product.findFirst\",\"Product.findFirstOrThrow\",\"Product.findMany\",\"Product.createOne\",\"Product.createMany\",\"Product.createManyAndReturn\",\"Product.updateOne\",\"Product.updateMany\",\"Product.updateManyAndReturn\",\"Product.upsertOne\",\"Product.deleteOne\",\"Product.deleteMany\",\"Product.groupBy\",\"Product.aggregate\",\"AND\",\"OR\",\"NOT\",\"id\",\"name\",\"price\",\"image\",\"categoryId\",\"equals\",\"in\",\"notIn\",\"lt\",\"lte\",\"gt\",\"gte\",\"not\",\"contains\",\"startsWith\",\"endsWith\",\"slug\",\"every\",\"some\",\"none\",\"is\",\"isNot\",\"connectOrCreate\",\"upsert\",\"createMany\",\"set\",\"disconnect\",\"delete\",\"connect\",\"updateMany\",\"deleteMany\",\"increment\",\"decrement\",\"multiply\",\"divide\"]"),
+  graph: "axYgBwQAAEMAIC4AAEAAMC8AAAkAEDAAAEAAMDECAAAAATIBAEIAIUEBAEIAIQEAAAABACAJAwAARgAgLgAARAAwLwAAAwAQMAAARAAwMQIAQQAhMgEAQgAhMwgARQAhNAEAQgAhNQIAQQAhAQMAAGUAIAkDAABGACAuAABEADAvAAADABAwAABEADAxAgAAAAEyAQBCACEzCABFACE0AQBCACE1AgBBACEDAAAAAwAgAQAABAAwAgAABQAgAQAAAAMAIAEAAAABACAHBAAAQwAgLgAAQAAwLwAACQAQMAAAQAAwMQIAQQAhMgEAQgAhQQEAQgAhAQQAAGQAIAMAAAAJACABAAAKADACAAABACADAAAACQAgAQAACgAwAgAAAQAgAwAAAAkAIAEAAAoAMAIAAAEAIAQEAABjACAxAgAAAAEyAQAAAAFBAQAAAAEBCwAADgAgAzECAAAAATIBAAAAAUEBAAAAAQELAAAQADABCwAAEAAwBAQAAFYAIDECAE4AITIBAEwAIUEBAEwAIQIAAAABACALAAATACADMQIATgAhMgEATAAhQQEATAAhAgAAAAkAIAsAABUAIAIAAAAJACALAAAVACADAAAAAQAgEgAADgAgEwAAEwAgAQAAAAEAIAEAAAAJACAFBQAAUQAgGAAAUgAgGQAAVQAgGgAAVAAgGwAAUwAgBi4AAD8AMC8AABwAEDAAAD8AMDECADYAITIBADcAIUEBADcAIQMAAAAJACABAAAbADAXAAAcACADAAAACQAgAQAACgAwAgAAAQAgAQAAAAUAIAEAAAAFACADAAAAAwAgAQAABAAwAgAABQAgAwAAAAMAIAEAAAQAMAIAAAUAIAMAAAADACABAAAEADACAAAFACAGAwAAUAAgMQIAAAABMgEAAAABMwgAAAABNAEAAAABNQIAAAABAQsAACQAIAUxAgAAAAEyAQAAAAEzCAAAAAE0AQAAAAE1AgAAAAEBCwAAJgAwAQsAACYAMAYDAABPACAxAgBOACEyAQBMACEzCABNACE0AQBMACE1AgBOACECAAAABQAgCwAAKQAgBTECAE4AITIBAEwAITMIAE0AITQBAEwAITUCAE4AIQIAAAADACALAAArACACAAAAAwAgCwAAKwAgAwAAAAUAIBIAACQAIBMAACkAIAEAAAAFACABAAAAAwAgBQUAAEcAIBgAAEgAIBkAAEsAIBoAAEoAIBsAAEkAIAguAAA1ADAvAAAyABAwAAA1ADAxAgA2ACEyAQA3ACEzCAA4ACE0AQA3ACE1AgA2ACEDAAAAAwAgAQAAMQAwFwAAMgAgAwAAAAMAIAEAAAQAMAIAAAUAIAguAAA1ADAvAAAyABAwAAA1ADAxAgA2ACEyAQA3ACEzCAA4ACE0AQA3ACE1AgA2ACENBQAAOgAgGAAAOwAgGQAAOgAgGgAAOgAgGwAAOgAgNgIAAAABNwIAAAAEOAIAAAAEOQIAAAABOgIAAAABOwIAAAABPAIAAAABPQIAPgAhDgUAADoAIBoAAD0AIBsAAD0AIDYBAAAAATcBAAAABDgBAAAABDkBAAAAAToBAAAAATsBAAAAATwBAAAAAT0BADwAIT4BAAAAAT8BAAAAAUABAAAAAQ0FAAA6ACAYAAA7ACAZAAA7ACAaAAA7ACAbAAA7ACA2CAAAAAE3CAAAAAQ4CAAAAAQ5CAAAAAE6CAAAAAE7CAAAAAE8CAAAAAE9CAA5ACENBQAAOgAgGAAAOwAgGQAAOwAgGgAAOwAgGwAAOwAgNggAAAABNwgAAAAEOAgAAAAEOQgAAAABOggAAAABOwgAAAABPAgAAAABPQgAOQAhCDYCAAAAATcCAAAABDgCAAAABDkCAAAAAToCAAAAATsCAAAAATwCAAAAAT0CADoAIQg2CAAAAAE3CAAAAAQ4CAAAAAQ5CAAAAAE6CAAAAAE7CAAAAAE8CAAAAAE9CAA7ACEOBQAAOgAgGgAAPQAgGwAAPQAgNgEAAAABNwEAAAAEOAEAAAAEOQEAAAABOgEAAAABOwEAAAABPAEAAAABPQEAPAAhPgEAAAABPwEAAAABQAEAAAABCzYBAAAAATcBAAAABDgBAAAABDkBAAAAAToBAAAAATsBAAAAATwBAAAAAT0BAD0AIT4BAAAAAT8BAAAAAUABAAAAAQ0FAAA6ACAYAAA7ACAZAAA6ACAaAAA6ACAbAAA6ACA2AgAAAAE3AgAAAAQ4AgAAAAQ5AgAAAAE6AgAAAAE7AgAAAAE8AgAAAAE9AgA-ACEGLgAAPwAwLwAAHAAQMAAAPwAwMQIANgAhMgEANwAhQQEANwAhBwQAAEMAIC4AAEAAMC8AAAkAEDAAAEAAMDECAEEAITIBAEIAIUEBAEIAIQg2AgAAAAE3AgAAAAQ4AgAAAAQ5AgAAAAE6AgAAAAE7AgAAAAE8AgAAAAE9AgA6ACELNgEAAAABNwEAAAAEOAEAAAAEOQEAAAABOgEAAAABOwEAAAABPAEAAAABPQEAPQAhPgEAAAABPwEAAAABQAEAAAABA0IAAAMAIEMAAAMAIEQAAAMAIAkDAABGACAuAABEADAvAAADABAwAABEADAxAgBBACEyAQBCACEzCABFACE0AQBCACE1AgBBACEINggAAAABNwgAAAAEOAgAAAAEOQgAAAABOggAAAABOwgAAAABPAgAAAABPQgAOwAhCQQAAEMAIC4AAEAAMC8AAAkAEDAAAEAAMDECAEEAITIBAEIAIUEBAEIAIUUAAAkAIEYAAAkAIAAAAAAAAUoBAAAAAQVKCAAAAAFQCAAAAAFRCAAAAAFSCAAAAAFTCAAAAAEFSgIAAAABUAIAAAABUQIAAAABUgIAAAABUwIAAAABBRIAAGcAIBMAAGoAIEcAAGgAIEgAAGkAIE0AAAEAIAMSAABnACBHAABoACBNAAABACAAAAAAAAsSAABXADATAABcADBHAABYADBIAABZADBJAABaACBKAABbADBLAABbADBMAABbADBNAABbADBOAABdADBPAABeADAEMQIAAAABMgEAAAABMwgAAAABNAEAAAABAgAAAAUAIBIAAGIAIAMAAAAFACASAABiACATAABhACABCwAAZgAwCQMAAEYAIC4AAEQAMC8AAAMAEDAAAEQAMDECAAAAATIBAEIAITMIAEUAITQBAEIAITUCAEEAIQIAAAAFACALAABhACACAAAAXwAgCwAAYAAgCC4AAF4AMC8AAF8AEDAAAF4AMDECAEEAITIBAEIAITMIAEUAITQBAEIAITUCAEEAIQguAABeADAvAABfABAwAABeADAxAgBBACEyAQBCACEzCABFACE0AQBCACE1AgBBACEEMQIATgAhMgEATAAhMwgATQAhNAEATAAhBDECAE4AITIBAEwAITMIAE0AITQBAEwAIQQxAgAAAAEyAQAAAAEzCAAAAAE0AQAAAAEEEgAAVwAwRwAAWAAwSQAAWgAgTQAAWwAwAAEEAABkACAEMQIAAAABMgEAAAABMwgAAAABNAEAAAABAzECAAAAATIBAAAAAUEBAAAAAQIAAAABACASAABnACADAAAACQAgEgAAZwAgEwAAawAgBQAAAAkAIAsAAGsAIDECAE4AITIBAEwAIUEBAEwAIQMxAgBOACEyAQBMACFBAQBMACECBAYCBQADAQMAAQEEBwAAAAAFBQAIGAAJGQAKGgALGwAMAAAAAAAFBQAIGAAJGQAKGgALGwAMAQMAAQEDAAEFBQARGAASGQATGgAUGwAVAAAAAAAFBQARGAASGQATGgAUGwAVBgIBBwgBCAsBCQwBCg0BDA8BDREEDhIFDxQBEBYEERcGFBgBFRkBFhoEHB0HHR4NHh8CHyACICECISICIiMCIyUCJCcEJSgOJioCJywEKC0PKS4CKi8CKzAELDMQLTQW"
 }
 
 async function decodeBase64AsWasm(wasmBase64: string): Promise<WebAssembly.Module> {
@@ -70,8 +70,8 @@ export interface PrismaClientConstructor {
    * const prisma = new PrismaClient({
    *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
    * })
-   * // Fetch zero or more Users
-   * const users = await prisma.user.findMany()
+   * // Fetch zero or more Categories
+   * const categories = await prisma.category.findMany()
    * ```
    * 
    * Read more in our [docs](https://pris.ly/d/client).
@@ -94,8 +94,8 @@ export interface PrismaClientConstructor {
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more Users
- * const users = await prisma.user.findMany()
+ * // Fetch zero or more Categories
+ * const categories = await prisma.category.findMany()
  * ```
  * 
  * Read more in our [docs](https://pris.ly/d/client).
@@ -188,7 +188,25 @@ export interface PrismaClient<
     extArgs: ExtArgs
   }>>
 
-    
+      /**
+   * `prisma.category`: Exposes CRUD operations for the **Category** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Categories
+    * const categories = await prisma.category.findMany()
+    * ```
+    */
+  get category(): Prisma.CategoryDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.product`: Exposes CRUD operations for the **Product** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Products
+    * const products = await prisma.product.findMany()
+    * ```
+    */
+  get product(): Prisma.ProductDelegate<ExtArgs, { omit: OmitOpts }>;
 }
 
 export function getPrismaClientClass(): PrismaClientConstructor {
