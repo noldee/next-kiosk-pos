@@ -7,13 +7,7 @@ export default function OrderLayout({
 }: Readonly<{ children: ReactNode }>) {
   return (
     <div className="md:flex">
-      <Suspense
-        fallback={
-          <aside className="md:w-72 md:h-screen bg-white p-5">
-            Cargando categorías...
-          </aside>
-        }
-      >
+      <Suspense fallback={<p>Cargando categorías...</p>}>
         <OrderSidebar />
       </Suspense>
 
