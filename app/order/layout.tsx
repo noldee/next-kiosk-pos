@@ -1,21 +1,25 @@
 import OrderSidebar from "@/components/order/OrderSidebar";
 import OrderSummary from "@/components/order/OrderSummary";
-import { Suspense, type ReactNode } from "react";
+import { ToastNotification } from "@/components/ui/ToastNotification";
+import { type ReactNode } from "react";
 
 export default function OrderLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <div className="md:flex">
-      <Suspense fallback={<p>Cargando categorías...</p>}>
-        <OrderSidebar />
-      </Suspense>
+    <>
+      <div className="md:flex">
+      
+          <OrderSidebar />
 
-      <main className="md:flex-1 md:h-screen md:overflow-y-auto p-5">
-        {children}
-      </main>
+        <main className="md:flex-1 md:h-screen md:overflow-y-auto p-5">
+          {children}
+        </main>
 
-      <OrderSummary />
-    </div>
+        <OrderSummary />
+      </div>
+
+      <ToastNotification />
+    </>
   );
 }
