@@ -4,13 +4,20 @@ import Image from "next/image";
 import { AddProductButton } from "./AddProductButton";
 
 type ProductCardProps = {
-  products: Product;
+  products: Pick<
+    Product,
+    "id" | "name" | "price" | "image" | "imageMimeType"
+  >;
 };
 export default function ProductCard({ products }: ProductCardProps) {
+  const imageSrc = products.imageMimeType
+    ? `/api/products/${products.id}/image`
+    : `/products/${products.image}.jpg`;
+
   return (
     <div className="borde bg-white">
       <Image
-        src={`/products/${products.image}.jpg`}
+        src={imageSrc}
         alt={`Imagen platillo ${products.name}`}
         width={480}
         height={500}

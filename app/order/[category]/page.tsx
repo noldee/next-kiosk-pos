@@ -9,6 +9,13 @@ async function getProducts(category: string) {
         slug: category,
       },
     },
+    select: {
+      id: true,
+      name: true,
+      price: true,
+      image: true,
+      imageMimeType: true,
+    },
   });
 }
 

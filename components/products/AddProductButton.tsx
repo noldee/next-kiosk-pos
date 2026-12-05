@@ -4,7 +4,7 @@ import { Product } from "@/src/generated/prisma/client";
 import { useStore } from "@/src/store";
 
 type AddProductButtonProps = {
-  product: Product;
+  product: Pick<Product, "id" | "name" | "price">;
 };
 
 export const AddProductButton = ({ product }: AddProductButtonProps) => {

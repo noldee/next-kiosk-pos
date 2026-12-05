@@ -6,9 +6,8 @@ export const ToastNotification = () => {
   return (
     <ToastContainer
       position="top-right"
-      autoClose={3000}
+      autoClose={1500}
       theme="light"
-      closeOnClick
-    />
+      />
   );
 };

@@ -7,6 +7,17 @@ export type OrderItem = Pick<Product, "id" | "name" | "price"> & {
 
 export type OrderWithProducts = Order & {
   orderProducts: (OrderProducts & {
-    product: Product;
+    product: Pick<Product, "id" | "name">;
   })[];
+};
+
+export type ProductFormState = {
+  error?: string;
+  fieldErrors?: Partial<
+    Record<"name" | "price" | "categoryId" | "image", string[]>
+  >;
+};
+
+export type AdminLoginState = {
+  error?: string;
 };

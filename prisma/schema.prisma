@@ -24,9 +24,11 @@ model Product {
   name          String
   price         Float
   image         String
+  imageData     Bytes?
+  imageMimeType String?
   categoryId    Int
   category      Category        @relation(fields: [categoryId], references: [id])
-  orderItems OrderProducts []
+  orderItems    OrderProducts[]
 }
 
 model Order {

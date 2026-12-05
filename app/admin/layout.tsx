@@ -1,11 +1,14 @@
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import { ToastNotification } from "@/components/ui/ToastNotification";
+import { requireAdmin } from "@/src/lib/admin-auth";
 
 export default async function AdminLayout({
     children,
 }: Readonly<{
     children: React.ReactNode;
 }>) {
+    await requireAdmin();
+
     return (
         <>
             <div className="md:flex">

@@ -87,6 +87,8 @@ export const ProductScalarFieldEnum = {
   name: 'name',
   price: 'price',
   image: 'image',
+  imageData: 'imageData',
+  imageMimeType: 'imageMimeType',
   categoryId: 'categoryId'
 } as const
 

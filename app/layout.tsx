@@ -8,8 +8,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Quiosco Next.js con App Router y Prisma",
-  description: "Sistema de gestión de quiosco con Next.js y Prisma",
+  title: "Fresh Coffee | Tu pausa, a tu manera",
+  description: "Explora el menú de Fresh Coffee y prepara tu pedido.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
