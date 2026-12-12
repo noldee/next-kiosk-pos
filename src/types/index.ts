@@ -17,7 +17,3 @@ export type ProductFormState = {
     Record<"name" | "price" | "categoryId" | "image", string[]>
   >;
 };
-
-export type AdminLoginState = {
-  error?: string;
-};

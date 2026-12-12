@@ -30,8 +30,3 @@ export const ProductSearchSchema = z
   .string()
   .trim()
   .max(80, "La búsqueda no puede superar 80 caracteres");
-
-export const AdminLoginSchema = z.object({
-  username: z.string().trim().min(1, "El usuario es obligatorio").max(100),
-  password: z.string().min(1, "La contraseña es obligatoria").max(1024),
-});

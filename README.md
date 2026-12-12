@@ -37,16 +37,10 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## Admin panel and product images
 
-The admin panel is protected at `/login`. For local development, set
-`ADMIN_USERNAME=admin` and `ADMIN_PASSWORD=admin` in `.env` (or leave both
-unset to use those defaults). These credentials are for development only.
-Production requires a unique password of at least 12 characters. Configure
-these variables in your deployment environment:
-
-- `ADMIN_USERNAME`: administrator username.
-- `ADMIN_PASSWORD`: administrator password (at least 12 characters in production).
-- `ADMIN_SESSION_SECRET`: random secret of at least 32 bytes. Generate one with
-  `openssl rand -base64 32`.
+The home page opens at `/`. Old links to `/login` redirect there.
+Anyone who can reach the app can manage orders at `/admin/orders` and
+products at `/admin/products` without signing in. Restrict access to the
+app at the network or hosting level if these operations should be private.
 
 Product image uploads (JPG, PNG, or WebP, up to 2 MB) are stored in Neon
 PostgreSQL. Apply the included database migration before using the upload form:

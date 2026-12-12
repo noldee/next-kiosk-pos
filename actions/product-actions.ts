@@ -1,7 +1,6 @@
 "use server";
 
 import { prisma } from "@/src/lib/prisma";
-import { requireAdmin } from "@/src/lib/admin-auth";
 import { ProductFieldsSchema } from "@/src/schema";
 import { ProductFormState } from "@/src/types";
 import { revalidatePath } from "next/cache";
@@ -44,8 +43,6 @@ export async function saveProduct(
   _previousState: ProductFormState,
   formData: FormData,
 ): Promise<ProductFormState> {
-  await requireAdmin();
-
   const parsedFields = ProductFieldsSchema.safeParse({
     name: formData.get("name"),
     price: formData.get("price"),
