@@ -1,4 +1,4 @@
-import { ArrowRightIcon, UserIcon } from "@heroicons/react/24/outline";
+import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -23,23 +23,12 @@ export default function Home() {
           </span>
         </Link>
 
-        <nav className="flex items-center gap-4 sm:gap-8">
-          <Link
-            href="/order/cafe"
-            className="hidden text-sm font-medium text-[#51463e] hover:text-[#241d18] min-[360px]:inline-flex"
-          >
-            Menú
-          </Link>
-          <Link
-            href="/login"
-            aria-label="Acceso de administrador"
-            title="Acceso de administrador"
-            className="flex items-center gap-2 text-sm font-medium text-[#51463e] hover:text-[#241d18]"
-          >
-            <UserIcon className="h-4 w-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Ingresar</span>
-          </Link>
-        </nav>
+        <Link
+          href="/order/cafe"
+          className="text-sm font-medium text-[#51463e] hover:text-[#241d18]"
+        >
+          Menú
+        </Link>
       </header>
 
       <section className="mx-auto grid min-h-[calc(100dvh-5rem)] max-w-[1440px] items-center gap-10 px-4 pb-12 pt-4 sm:px-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16 lg:px-16">

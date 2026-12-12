@@ -1,12 +1,9 @@
 "use server";
 import { prisma } from "@/src/lib/prisma";
-import { requireAdmin } from "@/src/lib/admin-auth";
 import { OrderIdSchema } from "@/src/schema";
 import { revalidatePath } from "next/cache";
 
 export async function completeOrder(formData: FormData) {
-  await requireAdmin();
-
   const data = {
     orderId: formData.get("order_id"),
   };
